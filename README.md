@@ -2,33 +2,43 @@
 
 Simple inventory management REST API — test target for the AWS Transform `php-version-upgrade` custom transformation.
 
-## What's deliberately outdated
+## Current Version
 
-| File | Outdated pattern | Should become |
-|---|---|---|
-| `composer.json` | `"php": ">=7.4"`, platform `7.4.33` | `>=8.3` |
-| `composer.json` | `guzzlehttp/guzzle: 6.5.8` | `^7.9` |
-| `composer.json` | `monolog/monolog: 2.3.5` | `^3.x` |
-| `composer.json` | `symfony/*: 5.4.x` | `^7.x` |
-| `composer.json` | `doctrine/dbal: 2.13.9` | `^4.x` |
-| `composer.json` | `ramsey/uuid: 3.9.3` | `^4.x` |
-| `composer.json` | `phpunit/phpunit: 9.5.10` | `^11.x` |
-| `composer.json` | `phpstan/phpstan: 0.12.99` | `^1.x` |
-| `Dockerfile` | `php:7.4-fpm` | `php:8.3-fpm` |
-| `.php-version` | `7.4.33` | `8.3.x` |
-| `phpunit.xml` | PHPUnit 9.x schema | PHPUnit 11.x schema |
-| `src/*.php` | `switch` instead of `match` | `match` expressions |
-| `src/*.php` | No constructor property promotion | Promoted properties |
-| `src/*.php` | No union types | Union types (`int\|string`) |
-| `src/*.php` | No nullsafe operator | `?->` |
-| `src/*.php` | `date()`/`gmdate()` | `DateTimeImmutable` |
-| `src/*.php` | Verbose `array_filter` closures | Arrow functions / first-class callables |
-| `src/*.php` | `@test` docblock annotations | `#[Test]` attributes |
-| `.github/workflows/ci.yml` | `php-version: "7.4"` | `php-version: "8.3"` |
+**PHP 8.5** — upgraded from PHP 7.4.
+
+## Features
+
+- Full CRUD operations for inventory items
+- Input validation and error handling
+- UUID-based item identifiers
+- Status-based filtering and sorting
+- Pagination support
+- Modern PHP 8.5 syntax (match expressions, arrow functions, readonly properties, constructor property promotion, union types, DateTimeImmutable)
+
+## Requirements
+
+- PHP >= 8.5
+- Composer 2.x
+
+## Dependencies
+
+| Package | Version |
+|---|---|
+| `guzzlehttp/guzzle` | ^7.9 |
+| `monolog/monolog` | ^3.8 |
+| `symfony/http-foundation` | ^7.2 |
+| `symfony/routing` | ^7.2 |
+| `doctrine/dbal` | ^4.2 |
+| `vlucas/phpdotenv` | ^5.6 |
+| `ramsey/uuid` | ^4.7 |
+| `aws/aws-sdk-php` | ^3.336 |
+| `phpunit/phpunit` | ^11.5 |
+| `phpstan/phpstan` | ^1.12 |
+| `squizlabs/php_codesniffer` | ^3.11 |
 
 ## Running locally
 
-Requires PHP >= 7.4 (intentionally — upgrade target is 8.3).
+Requires PHP >= 8.5.
 
 ```bash
 composer install
@@ -43,12 +53,9 @@ vendor/bin/phpunit
 ├── Dockerfile
 ├── phpunit.xml
 ├── .php-version
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── src/
-│   ├── InventoryApi.php
-│   └── Utils.php
-└── tests/
-    └── InventoryApiTest.php
+├── ci.yml
+├── InventoryApi.php
+├── InventoryApiTest.php
+├── Utils.php
+└── README.md
 ```

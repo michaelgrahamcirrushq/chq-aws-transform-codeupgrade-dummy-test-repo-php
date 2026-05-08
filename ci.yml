@@ -10,10 +10,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
-    # PHP version intentionally outdated — should be upgraded to 8.3
+    # PHP 8.5 — upgraded from 7.4
     strategy:
       matrix:
-        php-version: ["7.4"]
+        php-version: ["8.5"]
 
     steps:
       - uses: actions/checkout@v3
@@ -32,10 +32,10 @@ jobs:
         run: composer install --prefer-dist --no-progress
 
       - name: Run PHPStan
-        run: vendor/bin/phpstan analyse src/ --level=5
+        run: vendor/bin/phpstan analyse InventoryApi.php Utils.php --level=5
 
       - name: Run PHPCS
-        run: vendor/bin/phpcs --standard=PSR12 src/
+        run: vendor/bin/phpcs --standard=PSR12 InventoryApi.php Utils.php
 
       - name: Run tests
         run: vendor/bin/phpunit --configuration phpunit.xml
