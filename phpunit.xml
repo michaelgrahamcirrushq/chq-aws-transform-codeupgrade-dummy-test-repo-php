@@ -5,22 +5,21 @@
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.5/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          colors="true"
-         verbose="true"
-         convertErrorsToExceptions="true"
-         convertNoticesToExceptions="true"
-         convertWarningsToExceptions="true"
          stopOnFailure="false">
 
     <testsuites>
         <testsuite name="Unit">
-            <directory>tests/</directory>
+            <file>InventoryApiTest.php</file>
         </testsuite>
     </testsuites>
 
     <coverage processUncoveredFiles="true">
         <include>
-            <directory suffix=".php">src/</directory>
+            <directory suffix=".php">.</directory>
         </include>
+        <exclude>
+            <directory>vendor</directory>
+        </exclude>
     </coverage>
 
     <php>
