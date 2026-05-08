@@ -5,43 +5,40 @@ declare(strict_types=1);
 /**
  * src/Utils.php
  * Shared utility helpers
- * Intentionally uses PHP 7.4-era patterns throughout.
+ * Modernised for PHP 8.5 with match expressions, union types, arrow functions,
+ * and DateTimeImmutable.
  */
 
 namespace App;
 
 /**
- * PHP 7.4: no readonly properties, no enums, no fibers,
- * no intersection types, no never return type.
+ * PHP 8.5: readonly constants, match expressions, union types,
+ * arrow functions, DateTimeImmutable.
  */
 class Utils
 {
-    // PHP 7.4: class constants can't use new expressions
     const DEFAULT_PAGE_SIZE = 20;
     const MAX_PAGE_SIZE     = 100;
-    const DATE_FORMAT       = 'Y-m-d\TH:i:s\Z';
+    const DATE_FORMAT       = 'Y-m-d\\TH:i:s\\Z';
 
     /**
-     * PHP 7.4: no union types — @param docblock only
+     * Convert a value to integer using match expression.
      *
      * @param mixed $value
      * @param int   $default
      * @return int
      */
-    public static function toInt($value, int $default = 0): int
+    public static function toInt(mixed $value, int $default = 0): int
     {
-        // PHP 7.4: no match expression
-        if (is_int($value)) {
-            return $value;
-        } elseif (is_string($value) && is_numeric($value)) {
-            return (int) $value;
-        } else {
-            return $default;
-        }
+        return match (true) {
+            is_int($value) => $value,
+            is_string($value) && is_numeric($value) => (int) $value,
+            default => $default,
+        };
     }
 
     /**
-     * PHP 7.4: string interpolation with curly brace syntax (deprecated in 8.2)
+     * Interpolate placeholders in a template string.
      *
      * @param string $template
      * @param array  $vars
@@ -49,7 +46,6 @@ class Utils
      */
     public static function interpolate(string $template, array $vars): string
     {
-        // Old-style string building
         $result = $template;
         foreach ($vars as $key => $value) {
             $result = str_replace('{' . $key . '}', (string) $value, $result);
@@ -58,41 +54,38 @@ class Utils
     }
 
     /**
-     * Get current UTC timestamp.
-     * PHP 7.4: date() rather than DateTimeImmutable
+     * Get current UTC timestamp using DateTimeImmutable.
      *
      * @return string
      */
     public static function utcNow(): string
     {
-        return gmdate(self::DATE_FORMAT);   // gmdate() instead of DateTimeImmutable
+        return (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->format(self::DATE_FORMAT);
     }
 
     /**
-     * PHP 7.4: no fibers, no enum — use class constants for status codes
+     * Return HTTP status text using match expression.
      *
      * @param int $code
      * @return string
      */
     public static function httpStatusText(int $code): string
     {
-        // Long switch instead of match expression
-        switch ($code) {
-            case 200: return 'OK';
-            case 201: return 'Created';
-            case 400: return 'Bad Request';
-            case 401: return 'Unauthorized';
-            case 403: return 'Forbidden';
-            case 404: return 'Not Found';
-            case 405: return 'Method Not Allowed';
-            case 500: return 'Internal Server Error';
-            default:  return 'Unknown';
-        }
+        return match ($code) {
+            200 => 'OK',
+            201 => 'Created',
+            400 => 'Bad Request',
+            401 => 'Unauthorized',
+            403 => 'Forbidden',
+            404 => 'Not Found',
+            405 => 'Method Not Allowed',
+            500 => 'Internal Server Error',
+            default => 'Unknown',
+        };
     }
 
     /**
-     * PHP 7.4: no named arguments — positional only
-     * array_map with old-style closure
+     * Extract a single key from each item using an arrow function.
      *
      * @param array  $items
      * @param string $key
@@ -100,28 +93,22 @@ class Utils
      */
     public static function pluck(array $items, string $key): array
     {
-        return array_map(function ($item) use ($key) {
-            return $item[$key] ?? null;
-        }, $items);
+        return array_map(fn($item) => $item[$key] ?? null, $items);
     }
 
     /**
-     * PHP 7.4: no first-class callables
-     * Flatten a nested array one level deep.
+     * Flatten a nested array one level deep using an arrow function.
      *
      * @param array $array
      * @return array
      */
     public static function flatten(array $array): array
     {
-        return array_merge(...array_map(function ($item) {
-            return is_array($item) ? $item : [$item];
-        }, $array));
+        return array_merge(...array_map(fn($item) => is_array($item) ? $item : [$item], $array));
     }
 
     /**
      * Paginate an array.
-     * PHP 7.4: no named arguments on array_slice
      *
      * @param array $items
      * @param int   $page
@@ -132,7 +119,7 @@ class Utils
     {
         $pageSize = min($pageSize, self::MAX_PAGE_SIZE);
         $offset   = ($page - 1) * $pageSize;
-        $slice    = array_slice($items, $offset, $pageSize);   // no named args
+        $slice    = array_slice($items, $offset, $pageSize);
 
         return [
             'items'      => $slice,
@@ -144,7 +131,7 @@ class Utils
     }
 
     /**
-     * PHP 7.4: no match, no readonly — old-style validation
+     * Validate data against rules using match expression.
      * Returns array of error messages, empty if valid.
      *
      * @param array $data
@@ -156,19 +143,21 @@ class Utils
         $errors = [];
 
         foreach ($rules as $field => $rule) {
-            // PHP 7.4: if/elseif chain
-            if ($rule === 'required') {
-                if (!isset($data[$field]) || $data[$field] === '' || $data[$field] === null) {
-                    $errors[] = $field . ' is required';
-                }
-            } elseif ($rule === 'int') {
-                if (isset($data[$field]) && !is_numeric($data[$field])) {
-                    $errors[] = $field . ' must be an integer';
-                }
-            } elseif ($rule === 'string') {
-                if (isset($data[$field]) && !is_string($data[$field])) {
-                    $errors[] = $field . ' must be a string';
-                }
+            $error = match ($rule) {
+                'required' => (!isset($data[$field]) || $data[$field] === '' || $data[$field] === null)
+                    ? $field . ' is required'
+                    : null,
+                'int' => (isset($data[$field]) && !is_numeric($data[$field]))
+                    ? $field . ' must be an integer'
+                    : null,
+                'string' => (isset($data[$field]) && !is_string($data[$field]))
+                    ? $field . ' must be a string'
+                    : null,
+                default => null,
+            };
+
+            if ($error !== null) {
+                $errors[] = $error;
             }
         }
 
@@ -176,7 +165,6 @@ class Utils
     }
 
     /**
-     * PHP 7.4: no nullsafe operator — verbose null chain
      * Safely retrieve a deeply nested array value.
      *
      * @param array  $array
@@ -184,13 +172,12 @@ class Utils
      * @param mixed  $default
      * @return mixed
      */
-    public static function arrayGet(array $array, string $path, $default = null)
+    public static function arrayGet(array $array, string $path, mixed $default = null): mixed
     {
         $keys    = explode('.', $path);
         $current = $array;
 
         foreach ($keys as $key) {
-            // PHP 7.4: no nullsafe — manual check every step
             if (!is_array($current) || !array_key_exists($key, $current)) {
                 return $default;
             }
