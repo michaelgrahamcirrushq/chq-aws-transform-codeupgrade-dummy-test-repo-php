@@ -1,0 +1,23 @@
+# PHP dependencies
+vendor/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# PHPUnit cache
+.phpunit.cache/
+.phpunit.result.cache
+
+# Composer lock (optional — remove if you want to track this)
+# composer.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
