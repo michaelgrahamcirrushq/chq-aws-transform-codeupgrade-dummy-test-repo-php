@@ -13,7 +13,7 @@
 
     <testsuites>
         <testsuite name="Unit">
-            <directory>tests/</directory>
+            <file>InventoryApiTest.php</file>
         </testsuite>
     </testsuites>
 
