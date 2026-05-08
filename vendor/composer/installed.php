@@ -3,7 +3,7 @@
         'name' => 'cirrushq/inventory-api',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '61ddd274d7bd2f2322bed23c3bcda5eb267d2eec',
+        'reference' => '2c62d34a0a3824f322e3d5054117919487a47c0d',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -40,7 +40,7 @@
         'cirrushq/inventory-api' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '61ddd274d7bd2f2322bed23c3bcda5eb267d2eec',
+            'reference' => '2c62d34a0a3824f322e3d5054117919487a47c0d',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
