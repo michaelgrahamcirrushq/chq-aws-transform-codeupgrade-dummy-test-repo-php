@@ -5,7 +5,8 @@ declare(strict_types=1);
 /**
  * src/InventoryApi.php
  * Simple inventory management API
- * Runtime: PHP 7.4 (intentionally outdated)
+ * Runtime: PHP 8.5 (modernized with constructor promotion, match expressions,
+ * arrow functions, DateTimeImmutable, and readonly properties)
  */
 
 namespace App;
@@ -15,47 +16,39 @@ use Monolog\Handler\StreamHandler;
 use Ramsey\Uuid\Uuid;
 
 /**
- * PHP 7.4: No constructor property promotion, no union types,
- * no named arguments, no match expressions, no nullsafe operator.
+ * PHP 8.5: Constructor property promotion, readonly properties,
+ * match expressions, arrow functions, DateTimeImmutable.
  */
 class InventoryApi
 {
     /** @var Logger */
-    private $logger;
+    private Logger $logger;
 
     /** @var array */
-    private $items = [];
+    private array $items = [];
 
-    /** @var string */
-    private $tableName;
-
-    // PHP 7.4: typed properties but no union types (int|string not supported)
-    private string $region;
-    private int $maxItems;
     private ?string $lastError = null;
 
-    // PHP 7.4: no constructor property promotion
-    public function __construct(string $tableName, string $region, int $maxItems)
-    {
-        $this->tableName = $tableName;
-        $this->region    = $region;
-        $this->maxItems  = $maxItems;
-
-        // PHP 7.4 logger setup – old Monolog 2.x API
+    // PHP 8.5: constructor property promotion with readonly
+    public function __construct(
+        private readonly string $tableName,
+        private readonly string $region,
+        private readonly int $maxItems,
+    ) {
+        // Monolog 3.x API
         $this->logger = new Logger('inventory');
         $this->logger->pushHandler(new StreamHandler('php://stdout', Logger::DEBUG));
     }
 
     /**
      * Create a new inventory item.
-     * PHP 7.4: no match expression, no nullsafe operator, no named args
+     * PHP 8.5: match expression, DateTimeImmutable
      *
      * @param array $data
      * @return array
      */
     public function createItem(array $data): array
     {
-        // PHP 7.4: isset() chains instead of nullsafe operator (?->)
         if (!isset($data['name']) || empty($data['name'])) {
             return $this->errorResponse(400, 'Missing required field: name');
         }
@@ -64,23 +57,15 @@ class InventoryApi
             return $this->errorResponse(400, 'Missing required field: sku');
         }
 
-        // PHP 7.4: no match expression — old switch
-        $status = 'unknown';
-        switch ($data['status'] ?? 'active') {
-            case 'active':
-                $status = 'active';
-                break;
-            case 'inactive':
-                $status = 'inactive';
-                break;
-            case 'archived':
-                $status = 'archived';
-                break;
-            default:
-                $status = 'active';
-        }
+        // PHP 8.5: match expression for status mapping
+        $status = match ($data['status'] ?? 'active') {
+            'active' => 'active',
+            'inactive' => 'inactive',
+            'archived' => 'archived',
+            default => 'active',
+        };
 
-        // Ramsey UUID v3 — old static factory method
+        // Ramsey UUID v4
         $id = Uuid::uuid4()->toString();
 
         $item = [
@@ -89,19 +74,18 @@ class InventoryApi
             'sku'         => $data['sku'],
             'quantity'    => (int) ($data['quantity'] ?? 0),
             'status'      => $status,
-            'created_at'  => date('Y-m-d\TH:i:s\Z'),   // old date() instead of DateTimeImmutable
+            'created_at'  => (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->format('Y-m-d\TH:i:s\Z'),
             'updated_at'  => null,
         ];
 
         $this->items[$id] = $item;
-        $this->logger->info('Created item: ' . $id);   // string concat instead of context array
+        $this->logger->info('Created item: ' . $id);
 
         return ['statusCode' => 201, 'body' => $item];
     }
 
     /**
      * Get an inventory item by ID.
-     * PHP 7.4: no nullsafe operator, verbose null checks
      *
      * @param string $id
      * @return array
@@ -112,8 +96,7 @@ class InventoryApi
             return $this->errorResponse(400, 'Missing item ID');
         }
 
-        // PHP 7.4: no nullsafe operator — manual isset check
-        $item = isset($this->items[$id]) ? $this->items[$id] : null;
+        $item = $this->items[$id] ?? null;
 
         if ($item === null) {
             return $this->errorResponse(404, 'Item ' . $id . ' not found');
@@ -124,7 +107,7 @@ class InventoryApi
 
     /**
      * List inventory items with optional filtering.
-     * PHP 7.4: old array_filter with callback, no first-class callables
+     * PHP 8.5: arrow functions for callbacks
      *
      * @param array $filters
      * @return array
@@ -133,25 +116,19 @@ class InventoryApi
     {
         $items = array_values($this->items);
 
-        // PHP 7.4: no first-class callables (fn(...) => ... requires 8.1 for first-class)
+        // PHP 8.5: arrow functions for filter callbacks
         if (isset($filters['status'])) {
             $status = $filters['status'];
-            $items  = array_values(array_filter($items, function ($item) use ($status) {
-                return $item['status'] === $status;
-            }));
+            $items  = array_values(array_filter($items, fn($item) => $item['status'] === $status));
         }
 
         if (isset($filters['min_quantity'])) {
             $min   = (int) $filters['min_quantity'];
-            $items = array_values(array_filter($items, function ($item) use ($min) {
-                return $item['quantity'] >= $min;
-            }));
+            $items = array_values(array_filter($items, fn($item) => $item['quantity'] >= $min));
         }
 
-        // PHP 7.4: usort with old-style closure
-        usort($items, function ($a, $b) {
-            return strcmp($a['created_at'], $b['created_at']);
-        });
+        // PHP 8.5: arrow function for usort
+        usort($items, fn($a, $b) => strcmp($a['created_at'], $b['created_at']));
 
         return [
             'statusCode' => 200,
@@ -161,7 +138,7 @@ class InventoryApi
 
     /**
      * Update an inventory item.
-     * PHP 7.4: no named arguments, no match expression
+     * PHP 8.5: arrow function for array_filter callback, DateTimeImmutable
      *
      * @param string $id
      * @param array  $data
@@ -175,14 +152,14 @@ class InventoryApi
 
         $item = $this->items[$id];
 
-        // PHP 7.4: array_merge instead of spread operator on named keys
+        // PHP 8.5: arrow function for array_filter callback
         $updated = array_merge($item, array_filter([
             'name'       => $data['name'] ?? null,
             'quantity'   => isset($data['quantity']) ? (int) $data['quantity'] : null,
             'status'     => $data['status'] ?? null,
-        ], function ($v) { return $v !== null; }));
+        ], fn($v) => $v !== null));
 
-        $updated['updated_at'] = date('Y-m-d\TH:i:s\Z');
+        $updated['updated_at'] = (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->format('Y-m-d\TH:i:s\Z');
 
         $this->items[$id] = $updated;
         $this->logger->info('Updated item: ' . $id);
@@ -210,7 +187,6 @@ class InventoryApi
 
     /**
      * Route an incoming request.
-     * PHP 7.4: if/elseif chain — no match expression
      *
      * @param string $method
      * @param string $path

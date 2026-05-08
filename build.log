@@ -3,19 +3,19 @@ PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
 Runtime:       PHP 8.5.4
 Configuration: /codebuild/output/src1420257349/src/chq-aws-transform-codeupgrade-dummy-test-repo-php/phpunit.xml
 
-[2026-05-08T11:55:18.947547+00:00] inventory.INFO: Created item: 8c8faa74-9ec8-4200-b6e8-734ceb09195c [] []
-...[2026-05-08T11:55:18.953122+00:00] inventory.INFO: Created item: 7949a147-fd7a-47d3-abad-3683e1036019 [] []
-..[2026-05-08T11:55:18.953359+00:00] inventory.INFO: Created item: c1b73e9c-a41e-4175-9dce-a6d57178c441 [] []
-[2026-05-08T11:55:18.953393+00:00] inventory.INFO: Created item: be6fbbff-23ec-47bd-8b6f-d5f2359dbe99 [] []
-.[2026-05-08T11:55:18.954172+00:00] inventory.INFO: Created item: c2c874ce-0589-4dab-b4c1-4d63bd223b51 [] []
-[2026-05-08T11:55:18.954213+00:00] inventory.INFO: Created item: 7924a09e-28b5-44fe-86f6-6245fd67292e [] []
-.[2026-05-08T11:55:18.954353+00:00] inventory.INFO: Created item: 7b11c38e-5bb2-4843-8f72-891d645dc740 [] []
-[2026-05-08T11:55:18.954382+00:00] inventory.INFO: Updated item: 7b11c38e-5bb2-4843-8f72-891d645dc740 [] []
-.[2026-05-08T11:55:18.955071+00:00] inventory.INFO: Created item: ed430da3-dfa9-4014-a6ee-a0e260f3ce6f [] []
-[2026-05-08T11:55:18.955106+00:00] inventory.INFO: Deleted item: ed430da3-dfa9-4014-a6ee-a0e260f3ce6f [] []
+[2026-05-08T11:56:45.974755+00:00] inventory.INFO: Created item: 297c5380-df48-4760-82ce-ddca6f4a5808 [] []
+...[2026-05-08T11:56:45.980512+00:00] inventory.INFO: Created item: 7632baa1-b311-40ec-bae5-59030c678d54 [] []
+..[2026-05-08T11:56:45.980758+00:00] inventory.INFO: Created item: 4c7fb264-a25e-4381-85fd-ebbc58c5fbce [] []
+[2026-05-08T11:56:45.980791+00:00] inventory.INFO: Created item: e05494b5-b540-4eb1-b0c6-91929324d2d0 [] []
+.[2026-05-08T11:56:45.981597+00:00] inventory.INFO: Created item: acfcbc85-6253-4202-a93a-95e9c6280b14 [] []
+[2026-05-08T11:56:45.981640+00:00] inventory.INFO: Created item: 3a087c86-81c5-4996-930c-1c373443caae [] []
+.[2026-05-08T11:56:45.981808+00:00] inventory.INFO: Created item: 463aeeff-b4ea-4730-9508-463c46bc8831 [] []
+[2026-05-08T11:56:45.981840+00:00] inventory.INFO: Updated item: 463aeeff-b4ea-4730-9508-463c46bc8831 [] []
+.[2026-05-08T11:56:45.982551+00:00] inventory.INFO: Created item: e70694f0-d90c-4808-bdcd-1e889a7318e5 [] []
+[2026-05-08T11:56:45.982588+00:00] inventory.INFO: Deleted item: e70694f0-d90c-4808-bdcd-1e889a7318e5 [] []
 .........                                                 17 / 17 (100%)
 
-Time: 00:00.025, Memory: 4.00 MB
+Time: 00:00.026, Memory: 4.00 MB
 
 OK, but there were issues!
 Tests: 17, Assertions: 37, PHPUnit Deprecations: 17.
