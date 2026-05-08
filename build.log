@@ -1,0 +1,21 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.4
+Configuration: /codebuild/output/src1420257349/src/chq-aws-transform-codeupgrade-dummy-test-repo-php/phpunit.xml
+
+[2026-05-08T11:52:46.766178+00:00] inventory.INFO: Created item: 25d23d70-c2dc-4cfb-a8a4-a79112767cbd [] []
+...[2026-05-08T11:52:46.771819+00:00] inventory.INFO: Created item: 26b1f15c-50f0-4309-95be-2e1703ca2f81 [] []
+..[2026-05-08T11:52:46.772062+00:00] inventory.INFO: Created item: 44c4ca8d-cb39-4492-819e-6c5afc87588a [] []
+[2026-05-08T11:52:46.772095+00:00] inventory.INFO: Created item: f2bf52c7-8327-4bf6-895a-c40387e53d0d [] []
+.[2026-05-08T11:52:46.772872+00:00] inventory.INFO: Created item: cac3ea23-acc6-4252-aace-6f7728b58ee4 [] []
+[2026-05-08T11:52:46.772912+00:00] inventory.INFO: Created item: 80655670-fc02-47bc-83fc-2ae204a3fc8d [] []
+.[2026-05-08T11:52:46.773056+00:00] inventory.INFO: Created item: c1cc4f04-8018-4d55-968d-0906b00fe5de [] []
+[2026-05-08T11:52:46.773085+00:00] inventory.INFO: Updated item: c1cc4f04-8018-4d55-968d-0906b00fe5de [] []
+.[2026-05-08T11:52:46.773789+00:00] inventory.INFO: Created item: affded08-8ef1-4dd0-97b0-708e121bb263 [] []
+[2026-05-08T11:52:46.773824+00:00] inventory.INFO: Deleted item: affded08-8ef1-4dd0-97b0-708e121bb263 [] []
+.........                                                 17 / 17 (100%)
+
+Time: 00:00.026, Memory: 4.00 MB
+
+OK, but there were issues!
+Tests: 17, Assertions: 37, PHPUnit Deprecations: 18.
