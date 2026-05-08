@@ -3,18 +3,18 @@ PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
 Runtime:       PHP 8.5.4
 Configuration: /codebuild/output/src1420257349/src/chq-aws-transform-codeupgrade-dummy-test-repo-php/phpunit.xml
 
-[2026-05-08T11:58:21.366239+00:00] inventory.INFO: Created item: 99c972c7-c775-4431-ad61-529b280ad895 [] []
-...[2026-05-08T11:58:21.371615+00:00] inventory.INFO: Created item: 42c290cb-223e-40ee-903f-06e91210c3a0 [] []
-..[2026-05-08T11:58:21.371844+00:00] inventory.INFO: Created item: b428c0f0-4732-466d-897f-4ff068c13f23 [] []
-[2026-05-08T11:58:21.371878+00:00] inventory.INFO: Created item: 02a31a2a-28e7-4e09-ae33-5be07c3e5d72 [] []
-.[2026-05-08T11:58:21.372624+00:00] inventory.INFO: Created item: 7cf94a0b-5029-46d4-a831-4ab4afc6f0ca [] []
-[2026-05-08T11:58:21.372663+00:00] inventory.INFO: Created item: 2bd707fa-88f7-4d51-a276-062cab20374a [] []
-.[2026-05-08T11:58:21.372803+00:00] inventory.INFO: Created item: 4328e47f-ddc4-485e-b157-c162ba20ee54 [] []
-[2026-05-08T11:58:21.372832+00:00] inventory.INFO: Updated item: 4328e47f-ddc4-485e-b157-c162ba20ee54 [] []
-.[2026-05-08T11:58:21.373499+00:00] inventory.INFO: Created item: 136fd109-4ee5-4ee6-b788-326eee777438 [] []
-[2026-05-08T11:58:21.373532+00:00] inventory.INFO: Deleted item: 136fd109-4ee5-4ee6-b788-326eee777438 [] []
+[2026-05-08T12:00:01.390380+00:00] inventory.INFO: Created item: 353ff21f-da9e-4137-9366-5d8b2f5bf810 [] []
+...[2026-05-08T12:00:01.395940+00:00] inventory.INFO: Created item: 0c84ab18-96f0-45a4-a307-8ac52f7e3c5f [] []
+..[2026-05-08T12:00:01.396178+00:00] inventory.INFO: Created item: dad1d3bf-c1be-4687-8312-0203437db853 [] []
+[2026-05-08T12:00:01.396212+00:00] inventory.INFO: Created item: f4d8600b-7221-47b9-b847-6fd4eb81b5d1 [] []
+.[2026-05-08T12:00:01.396982+00:00] inventory.INFO: Created item: b8527426-c7cb-464d-ba65-e59f661506f7 [] []
+[2026-05-08T12:00:01.397022+00:00] inventory.INFO: Created item: 3e53584f-f470-476e-84a0-c08b5db9b850 [] []
+.[2026-05-08T12:00:01.397163+00:00] inventory.INFO: Created item: 513a6cf5-742a-44df-8069-2da1e320b8e9 [] []
+[2026-05-08T12:00:01.397193+00:00] inventory.INFO: Updated item: 513a6cf5-742a-44df-8069-2da1e320b8e9 [] []
+.[2026-05-08T12:00:01.397882+00:00] inventory.INFO: Created item: d4827e1a-a7f5-4cda-8cc1-de190e1aa2f3 [] []
+[2026-05-08T12:00:01.397915+00:00] inventory.INFO: Deleted item: d4827e1a-a7f5-4cda-8cc1-de190e1aa2f3 [] []
 .........                                                 17 / 17 (100%)
 
-Time: 00:00.024, Memory: 4.00 MB
+Time: 00:00.025, Memory: 4.00 MB
 
 OK (17 tests, 37 assertions)
