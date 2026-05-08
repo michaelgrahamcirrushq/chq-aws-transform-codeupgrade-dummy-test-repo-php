@@ -3,19 +3,18 @@ PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
 Runtime:       PHP 8.5.4
 Configuration: /codebuild/output/src1420257349/src/chq-aws-transform-codeupgrade-dummy-test-repo-php/phpunit.xml
 
-[2026-05-08T11:56:45.974755+00:00] inventory.INFO: Created item: 297c5380-df48-4760-82ce-ddca6f4a5808 [] []
-...[2026-05-08T11:56:45.980512+00:00] inventory.INFO: Created item: 7632baa1-b311-40ec-bae5-59030c678d54 [] []
-..[2026-05-08T11:56:45.980758+00:00] inventory.INFO: Created item: 4c7fb264-a25e-4381-85fd-ebbc58c5fbce [] []
-[2026-05-08T11:56:45.980791+00:00] inventory.INFO: Created item: e05494b5-b540-4eb1-b0c6-91929324d2d0 [] []
-.[2026-05-08T11:56:45.981597+00:00] inventory.INFO: Created item: acfcbc85-6253-4202-a93a-95e9c6280b14 [] []
-[2026-05-08T11:56:45.981640+00:00] inventory.INFO: Created item: 3a087c86-81c5-4996-930c-1c373443caae [] []
-.[2026-05-08T11:56:45.981808+00:00] inventory.INFO: Created item: 463aeeff-b4ea-4730-9508-463c46bc8831 [] []
-[2026-05-08T11:56:45.981840+00:00] inventory.INFO: Updated item: 463aeeff-b4ea-4730-9508-463c46bc8831 [] []
-.[2026-05-08T11:56:45.982551+00:00] inventory.INFO: Created item: e70694f0-d90c-4808-bdcd-1e889a7318e5 [] []
-[2026-05-08T11:56:45.982588+00:00] inventory.INFO: Deleted item: e70694f0-d90c-4808-bdcd-1e889a7318e5 [] []
+[2026-05-08T11:58:21.366239+00:00] inventory.INFO: Created item: 99c972c7-c775-4431-ad61-529b280ad895 [] []
+...[2026-05-08T11:58:21.371615+00:00] inventory.INFO: Created item: 42c290cb-223e-40ee-903f-06e91210c3a0 [] []
+..[2026-05-08T11:58:21.371844+00:00] inventory.INFO: Created item: b428c0f0-4732-466d-897f-4ff068c13f23 [] []
+[2026-05-08T11:58:21.371878+00:00] inventory.INFO: Created item: 02a31a2a-28e7-4e09-ae33-5be07c3e5d72 [] []
+.[2026-05-08T11:58:21.372624+00:00] inventory.INFO: Created item: 7cf94a0b-5029-46d4-a831-4ab4afc6f0ca [] []
+[2026-05-08T11:58:21.372663+00:00] inventory.INFO: Created item: 2bd707fa-88f7-4d51-a276-062cab20374a [] []
+.[2026-05-08T11:58:21.372803+00:00] inventory.INFO: Created item: 4328e47f-ddc4-485e-b157-c162ba20ee54 [] []
+[2026-05-08T11:58:21.372832+00:00] inventory.INFO: Updated item: 4328e47f-ddc4-485e-b157-c162ba20ee54 [] []
+.[2026-05-08T11:58:21.373499+00:00] inventory.INFO: Created item: 136fd109-4ee5-4ee6-b788-326eee777438 [] []
+[2026-05-08T11:58:21.373532+00:00] inventory.INFO: Deleted item: 136fd109-4ee5-4ee6-b788-326eee777438 [] []
 .........                                                 17 / 17 (100%)
 
-Time: 00:00.026, Memory: 4.00 MB
+Time: 00:00.024, Memory: 4.00 MB
 
-OK, but there were issues!
-Tests: 17, Assertions: 37, PHPUnit Deprecations: 17.
+OK (17 tests, 37 assertions)

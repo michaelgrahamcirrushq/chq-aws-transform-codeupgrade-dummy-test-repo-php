@@ -6,20 +6,18 @@ namespace Tests;
 
 use App\InventoryApi;
 use App\Utils;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
  * tests/InventoryApiTest.php
- * Unit tests using PHPUnit 9.x patterns (PHP 7.4 era).
- * PHP 8+ / PHPUnit 10+ introduced attribute-based annotations.
+ * Unit tests using PHPUnit 11.x patterns with #[Test] attributes.
  */
 class InventoryApiTest extends TestCase
 {
     /** @var InventoryApi */
     private $api;
 
-    // PHP 7.4: setUp() return type is void — no change needed but
-    // PHPUnit 10 deprecates docblock annotations in favour of attributes
     protected function setUp(): void
     {
         $this->api = new InventoryApi('inventory-test', 'us-east-1', 100);
@@ -27,9 +25,7 @@ class InventoryApiTest extends TestCase
 
     // ── InventoryApi tests ────────────────────────────────────────────────────
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_creates_an_item_successfully(): void
     {
         $response = $this->api->createItem([
@@ -46,9 +42,7 @@ class InventoryApiTest extends TestCase
         $this->assertArrayHasKey('id', $response['body']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_returns_400_when_name_missing(): void
     {
         $response = $this->api->createItem(['sku' => 'WGT-002']);
@@ -57,9 +51,7 @@ class InventoryApiTest extends TestCase
         $this->assertArrayHasKey('error', $response['body']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_returns_400_when_sku_missing(): void
     {
         $response = $this->api->createItem(['name' => 'Widget B']);
@@ -67,9 +59,7 @@ class InventoryApiTest extends TestCase
         $this->assertEquals(400, $response['statusCode']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_gets_an_item_by_id(): void
     {
         $created = $this->api->createItem(['name' => 'Widget C', 'sku' => 'WGT-003']);
@@ -81,9 +71,7 @@ class InventoryApiTest extends TestCase
         $this->assertEquals($id, $response['body']['id']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_returns_404_for_unknown_item(): void
     {
         $response = $this->api->getItem('non-existent-id');
@@ -91,9 +79,7 @@ class InventoryApiTest extends TestCase
         $this->assertEquals(404, $response['statusCode']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_lists_all_items(): void
     {
         $this->api->createItem(['name' => 'Widget D', 'sku' => 'WGT-004', 'status' => 'active']);
@@ -105,9 +91,7 @@ class InventoryApiTest extends TestCase
         $this->assertGreaterThanOrEqual(2, $response['body']['count']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_filters_items_by_status(): void
     {
         $this->api->createItem(['name' => 'Widget F', 'sku' => 'WGT-006', 'status' => 'active']);
@@ -121,9 +105,7 @@ class InventoryApiTest extends TestCase
         }
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_updates_an_item(): void
     {
         $created = $this->api->createItem(['name' => 'Widget H', 'sku' => 'WGT-008', 'quantity' => 5]);
@@ -136,9 +118,7 @@ class InventoryApiTest extends TestCase
         $this->assertNotNull($response['body']['updated_at']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_deletes_an_item(): void
     {
         $created = $this->api->createItem(['name' => 'Widget I', 'sku' => 'WGT-009']);
@@ -151,9 +131,7 @@ class InventoryApiTest extends TestCase
         $this->assertEquals(404, $getResponse['statusCode']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_returns_405_for_unsupported_method(): void
     {
         $response = $this->api->handleRequest('PATCH', '/items');
@@ -163,9 +141,7 @@ class InventoryApiTest extends TestCase
 
     // ── Utils tests ───────────────────────────────────────────────────────────
 
-    /**
-     * @test
-     */
+    #[Test]
     public function utils_toInt_converts_string_to_int(): void
     {
         $this->assertEquals(42, Utils::toInt('42'));
@@ -173,9 +149,7 @@ class InventoryApiTest extends TestCase
         $this->assertEquals(7, Utils::toInt(7));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function utils_interpolate_replaces_placeholders(): void
     {
         $result = Utils::interpolate('Hello {name}, you have {count} items', [
@@ -186,9 +160,7 @@ class InventoryApiTest extends TestCase
         $this->assertEquals('Hello Michael, you have 3 items', $result);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function utils_httpStatusText_returns_correct_text(): void
     {
         $this->assertEquals('OK', Utils::httpStatusText(200));
@@ -196,9 +168,7 @@ class InventoryApiTest extends TestCase
         $this->assertEquals('Unknown', Utils::httpStatusText(999));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function utils_pluck_extracts_keys(): void
     {
         $items  = [['id' => 'a', 'name' => 'X'], ['id' => 'b', 'name' => 'Y']];
@@ -207,9 +177,7 @@ class InventoryApiTest extends TestCase
         $this->assertEquals(['a', 'b'], $result);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function utils_paginate_returns_correct_slice(): void
     {
         $items  = range(1, 50);
@@ -221,9 +189,7 @@ class InventoryApiTest extends TestCase
         $this->assertTrue($result['has_more']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function utils_validate_catches_required_fields(): void
     {
         $errors = Utils::validate(['name' => ''], ['name' => 'required', 'sku' => 'required']);
@@ -231,9 +197,7 @@ class InventoryApiTest extends TestCase
         $this->assertCount(2, $errors);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function utils_arrayGet_navigates_nested_array(): void
     {
         $data = ['user' => ['address' => ['city' => 'Edinburgh']]];
