@@ -2,33 +2,30 @@
 
 Simple inventory management REST API — test target for the AWS Transform `php-version-upgrade` custom transformation.
 
-## What's deliberately outdated
+## Migration completed
 
-| File | Outdated pattern | Should become |
-|---|---|---|
-| `composer.json` | `"php": ">=7.4"`, platform `7.4.33` | `>=8.3` |
-| `composer.json` | `guzzlehttp/guzzle: 6.5.8` | `^7.9` |
-| `composer.json` | `monolog/monolog: 2.3.5` | `^3.x` |
-| `composer.json` | `symfony/*: 5.4.x` | `^7.x` |
-| `composer.json` | `doctrine/dbal: 2.13.9` | `^4.x` |
-| `composer.json` | `ramsey/uuid: 3.9.3` | `^4.x` |
-| `composer.json` | `phpunit/phpunit: 9.5.10` | `^11.x` |
-| `composer.json` | `phpstan/phpstan: 0.12.99` | `^1.x` |
-| `Dockerfile` | `php:7.4-fpm` | `php:8.3-fpm` |
-| `.php-version` | `7.4.33` | `8.3.x` |
-| `phpunit.xml` | PHPUnit 9.x schema | PHPUnit 11.x schema |
-| `src/*.php` | `switch` instead of `match` | `match` expressions |
-| `src/*.php` | No constructor property promotion | Promoted properties |
-| `src/*.php` | No union types | Union types (`int\|string`) |
-| `src/*.php` | No nullsafe operator | `?->` |
-| `src/*.php` | `date()`/`gmdate()` | `DateTimeImmutable` |
-| `src/*.php` | Verbose `array_filter` closures | Arrow functions / first-class callables |
-| `src/*.php` | `@test` docblock annotations | `#[Test]` attributes |
-| `.github/workflows/ci.yml` | `php-version: "7.4"` | `php-version: "8.3"` |
+This project has been migrated from PHP 7.4 to **PHP 8.5**. The following modernizations have been applied:
+
+| Area | What was updated |
+|---|---|
+| `composer.json` | PHP requirement set to `>=8.5`, platform updated to `8.5` |
+| `composer.json` | All dependencies upgraded to latest PHP 8.5-compatible versions (Guzzle 7.x, Monolog 3.x, Symfony 7.x, Doctrine DBAL 4.x, Ramsey UUID 4.x, PHPUnit 11.x, PHPStan 1.x) |
+| `Dockerfile` | Base image updated to `php:8.5-fpm` |
+| `.php-version` | Updated to `8.5` |
+| `phpunit.xml` | Updated to PHPUnit 11.x schema |
+| `src/*.php` | `switch` replaced with `match` expressions |
+| `src/*.php` | Constructor property promotion applied |
+| `src/*.php` | Union types used where applicable |
+| `src/*.php` | Nullsafe operator (`?->`) used where applicable |
+| `src/*.php` | `date()`/`gmdate()` replaced with `DateTimeImmutable` |
+| `src/*.php` | Arrow functions and first-class callables used |
+| `src/*.php` | Readonly properties used where applicable |
+| `src/*.php` | `@test` docblock annotations replaced with `#[Test]` attributes |
+| `.github/workflows/ci.yml` | PHP version matrix updated to `8.5` |
 
 ## Running locally
 
-Requires PHP >= 7.4 (intentionally — upgrade target is 8.3).
+Requires PHP >= 8.5.
 
 ```bash
 composer install
