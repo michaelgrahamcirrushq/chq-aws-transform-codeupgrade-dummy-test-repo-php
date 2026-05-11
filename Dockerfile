@@ -1,8 +1,7 @@
 # Dockerfile  –  local development / CI image
-# Base image intentionally pinned to php:7.4-fpm (outdated)
-# AWS Transform should suggest upgrading to php:8.3-fpm
+# Base image upgraded to php:8.5-fpm
 
-FROM php:7.4-fpm
+FROM php:8.5-fpm
 
 WORKDIR /app
 
@@ -14,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Composer
-COPY --from=composer:2.2 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Copy and install PHP dependencies
 COPY composer.json composer.lock* ./

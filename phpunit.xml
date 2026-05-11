@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- phpunit.xml — intentionally targets PHP 7.4 era PHPUnit 9.x config format -->
-<!-- PHP 8+ / PHPUnit 10+ uses a different schema -->
+<!-- phpunit.xml — PHPUnit 11.x configuration for PHP 8.5 -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
          bootstrap="vendor/autoload.php"
